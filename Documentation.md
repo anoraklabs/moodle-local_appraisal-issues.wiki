@@ -4,50 +4,47 @@ Staff appraisals for Moodle: an appraiser and the person being appraised each co
 form, and the appraiser signs it off with an optional overall grade.
 
 Appraisals is a site-wide layer that sits outside courses and categories. Administrators build reusable appraisal
-templates (annual review, probation review, mid-year check-in and so on) and the grading scales they use. An appraiser
-opens a person's appraisal dashboard, assigns a template and starts a cycle. The person being appraised (the
-*appraisee*) completes their fields and submits them; the appraiser completes theirs, reviews both sides and signs the
-appraisal off. When the next appraisal is due, the appraiser starts a new cycle and the last one stays on record.
+templates and grading scales. An appraiser opens a person's appraisal dashboard, assigns a template and starts a cycle.
+The person being appraised (the appraisee) completes their fields and submits them; the appraiser completes theirs,
+reviews both sides and signs the appraisal off. A new cycle is started by hand when the next appraisal is due.
 
 ## Features
 
-- **Versioned templates.** Templates are edited as drafts and published. Publishing a new version never changes
-  appraisals already completed: each cycle stays pinned to the version it started on, appraisals already in progress
-  finish on that version, and later cycles use the latest published version.
+- **Reusable templates with versions.** Templates are edited as drafts and published. Publishing a new version never
+  changes appraisals already completed: each cycle stays pinned to the version it started on, and later cycles use
+  the latest published version.
 - **Seven field types**: short text, long text, single choice (radio buttons or a dropdown), multiple choice, graded
-  rating, date and number (with optional limits and decimal places).
-- **Optional sections**, each with a heading and description, and drag-and-drop ordering of fields and sections (with
-  keyboard-accessible Move up / Move down buttons).
+  rating, date and number (with optional limits and decimal places). Optional sections have a heading and a
+  description, and fields and sections are reordered by drag and drop (with keyboard-accessible Move up and Move down
+  buttons).
 - **Both people, one form.** Each field is completed by the appraiser, the appraisee or both. A "both" field holds two
   separate answers, so a self-rating can sit next to the appraiser's rating and nobody ever edits the other person's
-  answer. A field is required or optional; a required "both" field needs both people's answers.
-- **Hidden until submitted.** Until the appraisee submits their part, each person sees only their own answers, so the
-  self-assessment isn't influenced by the appraiser's ratings. After that, both see everything. This is enforced on the
-  server, not just hidden in the page.
-- **Grading scales you build yourself.** Ordered levels, each with a label, a numeric value and an optional
-  description, used for graded-rating fields and for the overall grade. People choosing a level see its label and
-  description, never its number. A scale is locked once a published template version uses it, so past grades keep
-  their meaning.
-- **Overall comments and overall grade**, each set per template version as Off, Optional or Required.
-- **Autosaving form.** Every answer saves as it changes, so an appraisal can be paused and finished days later. Each
-  person sees how many of their required fields are complete, and Submit and Sign off stay disabled, saying what is
-  outstanding, until they are.
+  answer. A field is either required or optional; a required "both" field needs both people's answers.
+- **Hidden until submitted.** Until the appraisee submits their part, each person sees only their own answers. After
+  that, both see everything. This is enforced on the server, not just in the page.
+- **Grading scales.** Build ordered levels (a label, a numeric value and an optional description) once and use them
+  for graded-rating fields and for the overall grade. People choosing a level see its label and description, never its
+  number. A scale is locked once a published template version uses it, so past grades keep their meaning.
+- **Overall comments and grade**, set per template version as Off, Optional or Required.
+- **Autosaving form.** Every answer saves as it changes, so an appraisal can be paused and finished days later.
+  Progress counts for each person show what is still outstanding.
 - **A clear lifecycle**: Not started, In progress, Submitted and Completed. The appraisee submits their part, which
-  locks it. The appraiser can hand it back with a note, or sign it off with a completion date that can be backdated to
-  when the appraisal meeting was actually held.
-- **Due dates and reminders.** A cycle can have a due date, shown with an **Overdue** badge once it has passed, and an
-  optional reminder a set number of days beforehand.
+  locks it. The appraiser can hand it back with a note or sign it off, with a completion date that can be backdated.
+  Reset, cancel, change the due date or label, take over from another appraiser, and delete are all available to the
+  right people. Status changes and ownership transfers are kept in a history, and the main steps fire Moodle events.
+- **Due dates and reminders.** A cycle can have a due date, shown with an Overdue badge once it has passed. A
+  reminder goes out a set number of days before it is due, once per due date.
 - **Dashboards.** Each person has an appraisal dashboard with their current cycles and history. Appraisees see their
   own under **My appraisals**; appraisers get a **People I appraise** worklist that puts overdue appraisals and those
   waiting for sign-off first.
 - **Three ways to give appraisers access**: a profile field naming each person's appraiser, links between cohorts, and
-  a site-wide role for HR and administrators.
-- **Handover.** An open appraisal can be taken over by another appraiser who can reach the appraisee, and every
-  transfer is logged.
+  a site-wide role for HR. See *Configuration*.
 - **Notifications** through Moodle messaging when an appraisal starts, is submitted, is handed back, is signed off,
   falls due or changes owner, each worded for the person receiving it.
-- **Full audit trail**: every status change and ownership transfer is kept, and the plugin fires standard Moodle events
-  that appear in the logs.
+- **Audit trail**: every status change and ownership transfer is kept, and the plugin fires standard Moodle events that
+  appear in the logs.
+- **Appraisal report.** A site-wide report of every appraisal cycle, with its status, dates, appraiser and overall
+  grade, filtered and downloaded through Moodle's Report builder. See *Appraisal report*.
 - **Privacy API** support for export and deletion of personal data.
 
 ## Requirements
@@ -92,13 +89,13 @@ from the Moodle root.
 
 ## Configuration
 
-All the plugin's admin pages are under *Site administration > Plugins > Local plugins > Appraisals*: **Settings**,
-**Grading scales**, **Manage templates** and **Appraiser cohorts**.
+All the plugin's admin pages are under *Site administration > Plugins > Local plugins > Appraisals*: **Manage
+templates**, **Grading scales**, **Appraiser cohorts** and **Settings**.
 
 ### 1. Decide who can appraise whom
 
 Who can open a person's appraisal dashboard (and so appraise them) is decided by three independent gates. A person gets
-in if any one of them allows it.
+in if any one of them allows it. Nobody can ever appraise themselves, whatever their roles.
 
 | Gate | Best for | Who it reaches |
 | --- | --- | --- |
@@ -106,172 +103,82 @@ in if any one of them allows it.
 | **Cohort links** | Appraisers who share a group of people, such as co-managers over a team or HR business partners over a department | Every member of the appraiser cohort reaches every member of the linked appraisee cohort |
 | **Site-wide role** (`accessalldashboards`) | HR and administrators | Everyone |
 
-Nobody can ever appraise themselves, whatever their roles or cohorts.
-
-**Profile field (recommended for line management).** First create a custom profile field of type *Text input* under
-*Site administration > Users > User profile fields*, for example *Appraiser*. Then go to the plugin's **Settings**, tick
-**Enable profile-based access** and choose that field as the **Appraiser profile field**. Put the appraiser's
-**username** in the field for each person, and the named appraiser can reach that person's dashboard. The field can be
-filled by *Upload users* or by an HR sync, so it can stay up to date automatically (see *Tips*).
+**Profile field (recommended for line management).** Go to *Settings*, tick **Enable profile-based access** and choose
+the **Appraiser profile field**: a custom text profile field. Put the appraiser's **username** in that field for each
+person, and the named appraiser can reach that person's dashboard. The field can be filled by *Upload users* (a
+`profile_field_<shortname>` column) or by an HR sync, so it can stay up to date automatically.
 
 > **Important:** the appraiser profile field must be locked so users cannot edit it themselves, otherwise a user could
-> name their own appraiser. The settings page shows a warning if the chosen field is not locked. Go to
-> *Site administration > Users > User profile fields*, edit the field and set *Is this field locked?* to *Yes*.
-> Administrators and *Upload users* can still fill in a locked field.
+> name their own appraiser. The settings page shows a warning if the chosen field is not locked. In *Site administration >
+> Users > User profile fields*, edit the field and set *Is this field locked?* to *Yes*.
 
-| Setting | Default | Purpose |
-| --- | --- | --- |
-| Enable profile-based access | Off | Lets the appraiser named in a profile field reach that person's dashboard |
-| Appraiser profile field | Not chosen | The custom text profile field that holds each person's appraiser's username |
-
-**Cohort links.** Go to **Appraiser cohorts** and click **Add link**, choosing an appraiser cohort and an appraisee
+**Cohort links.** Go to *Appraiser cohorts* and click **Add link**, choosing an appraiser cohort and an appraisee
 cohort. Members of the first can appraise members of the second. For example, linking *Sales managers* to *Sales team*
-and *Directors* to *Sales managers* lets every sales manager appraise every member of the sales team, and the directors
-appraise the managers. Cohorts and their members stay in Moodle's own cohort tools (*Site administration > Users >
-Cohorts*, cohort upload, or an HR sync): add someone to *Sales team* and they are reachable at once; remove a manager
-from *Sales managers* and their access ends at once, with nothing to change in the plugin. Deleting a cohort deletes
-the links that name it, and a cohort can't be linked to itself.
+lets every sales manager appraise every member of the sales team. Cohorts and their members stay in Moodle's own cohort
+tools (*Site administration > Users > Cohorts*, cohort upload, or an HR sync): add someone to *Sales team* and they are
+reachable at once, remove a manager from *Sales managers* and their access ends at once, with nothing to change in the
+plugin. Deleting a cohort deletes the links that name it.
 
 Cohort links are all-to-all, so they are a poor fit for line management: it would need a one-person appraiser cohort and
 a team cohort for every manager. Use the profile field for that.
 
 **Site-wide role.** Assign the **Appraisal administrator** role at system level (*Site administration > Users >
 Permissions > Assign system roles*) to HR staff and administrators. Managers hold the capability by default. Because
-many people on a site are appraisers, don't give this role to everyday appraisers: it reaches everyone.
-
-> **Losing access:** when an appraiser loses their gate (they leave a cohort, a link is deleted or the profile field
-> names someone else), they can no longer work on the appraisals they own. Those appraisals are kept, frozen, until
-> another appraiser who can reach the appraisee takes ownership.
+many people on a site are appraisers, avoid giving the capability to everyday appraisers: it reaches everyone.
 
 ### 2. Build a grading scale (optional)
 
-You only need a grading scale for graded-rating fields or an overall grade. Go to **Grading scales** and click **New
-grading scale**. Add levels from lowest to highest; each has a label, a numeric value that must rise from one level to
-the next, and an optional description shown to the person choosing it (for example *Consistently exceeds
-expectations*). The value orders the levels and is only shown in the scale editor, never on an appraisal. A scale needs
-at least two levels to be usable. There is no N/A level: leave a non-required field blank instead.
-
-Once a published template version uses a scale, it is locked and only wording can be corrected (the name, the
-description, and each level's label and description). To change its levels or values, **Duplicate** it and use the copy
-in a new template version. **Archive** a scale to stop it being chosen for new fields; templates already using it keep
-working.
+Go to *Grading scales* and click **New grading scale**. Add levels from lowest to highest; each has a label, a numeric value that
+must rise from one level to the next, and an optional description shown to the person choosing it. A scale needs at
+least two levels to be usable. Once a published template version uses a scale, only wording corrections are allowed; to
+change its levels, duplicate it and use the copy in a new version.
 
 ### 3. Build a template
 
-Go to **Manage templates** and click **New template**. In the draft:
+Go to *Manage templates* and click **New template**. Add sections and fields to the draft, choose who completes each
+field and whether it is required, set the overall comments and overall grade options and, if wanted, a due date
+reminder, then click **Publish**. Only published templates can be assigned.
 
-- **Version settings**: an optional overview shown at the top of every appraisal, **Overall comments** (Off, Optional
-  or Required; Optional by default), **Overall grade** (Off, Optional or Required, with the grading scale to use; Off by
-  default) and, if wanted, **Send a due date reminder** a number of days before the due date.
-- **Add field**: a label, an optional description shown under it, the field type and its settings, **Completed by**
-  (Appraiser, Appraisee or Both; Appraiser by default) and whether it is **Required**.
-- **Add section** to group fields under headings, then drag fields and sections into order.
-
-Click **Publish** when it is ready. A draft needs at least one field, and every section needs at least one field. Only
-published templates can be assigned.
-
-To change a template later, use **Create new draft**, edit the draft and publish it; the previous version is archived,
-and appraisals already open on it can still be finished. Typos in the current version, including option labels and the
-overview, can be fixed in place with **Correct wording** without creating a new version. **Duplicate** makes a separate
-template with no assignments. **Archive** a template to stop new cycles starting on it.
+To change a template later, use **Create new draft**, edit the draft and publish it. Typos in the current version can be
+fixed in place with **Correct wording** without creating a new version.
 
 ### 4. Run an appraisal
 
 Appraisers find the plugin on their own profile page, under the **Appraisals** section:
 
-- **People I appraise** lists the people the appraiser reaches through a profile field or cohort link. Holders of
-  `accessalldashboards` see the people they already have an appraisal with, and get a **Find a user** search to reach
-  someone new.
-- On a person's dashboard, **Assign template** creates the appraisal, with an optional cycle label (such as *2026
-  annual review*) and due date. **Start new appraisal** begins the next cycle once the last one is complete.
-- The appraisee opens **My appraisals** on their profile, completes their fields and clicks **Submit my part**.
-- The appraiser completes their fields and reads the appraisee's answers, then either clicks **Hand back** (with an
-  optional note, which reopens the appraisee's fields) or **Sign off**, choosing an overall grade where the template
-  asks for one.
+- **People I appraise** lists the people the appraiser already reaches through a gate (for holders of
+  `accessalldashboards`, the people they already have an appraisal with). Holders of `accessalldashboards` also get a
+  **Find a user** search here to reach someone new.
+- On a person's dashboard, **Assign template** creates the appraisal, with an optional cycle label and due date.
+  **Start new appraisal** begins the next cycle once the last one is complete.
+- The appraisee opens **My appraisals**, completes their fields and clicks **Submit my part**.
+- The appraiser completes their fields and either **Hand back** (with an optional note, which reopens the appraisee's
+  fields) or **Sign off**, choosing an overall grade where the template asks for one.
 
-Each cycle moves through four statuses:
+### Settings
 
-| Status | Meaning |
-| --- | --- |
-| Not started | Created, nothing saved yet |
-| In progress | At least one answer saved by either person |
-| Submitted | The appraisee has submitted their part, which is now locked; the appraiser's part is still open |
-| Completed | Signed off by the appraiser; read-only for both people |
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| Enable profile-based access | Off | Lets the appraiser named in a profile field reach that person's dashboard |
+| Appraiser profile field | Not chosen | The custom text profile field that holds each person's appraiser's username |
 
-A template with no appraisee fields skips Submitted: the appraiser signs off from In progress.
+## Appraisal report
 
-The appraiser who owns an open cycle can also **Change due date and label**, **Reset** it (deleting every answer from
-both people and returning it to Not started), or **Cancel appraisal** while it is still Not started. These are on the
-appraisal page and in the row's menu on the dashboard.
+**Site administration > Reports > Appraisal report** (also linked from the **Appraisals** section of your profile) lists
+every appraisal cycle on the site, one row per cycle, plus one row for each assigned person with no cycle under way
+(status **None**). It shows the person, the template and version, the cycle label, the status, the appraiser, the due
+date, whether the cycle is overdue, the started, submitted and completed dates, and the overall grade with its numeric
+value and its scale. A grade appears only once the cycle is completed; one chosen before sign-off is never shown.
+Deleted users are left out; suspended users and archived templates are included and marked.
 
-## Tips
+The report opens with the **Cycle** filter at **Latest only**, which shows each person's latest cycle on each template;
+choose **All cycles** to see every past appraisal as well. It can also be filtered by template, status, overdue, due
+date, completed date, overall grade, appraiser, name, suspended users and template status, and downloaded in any
+Report builder format (CSV, Excel, ODS, PDF, HTML, JSON) with the filters applied.
 
-### Keep the appraiser profile field up to date by upload
-
-Rather than editing each profile by hand, fill the appraiser profile field with *Site administration > Users > Upload
-users*. Use a CSV file with the appraisee's username and a `profile_field_` column named after the field's short name.
-For a field with the short name `appraiser`:
-
-    username,profile_field_appraiser
-    asmith,jbrown
-    bjones,jbrown
-    cpatel,mgreen
-
-Set *Upload type* to *Update existing users only* and *Existing user details* to *Override with file*. Re-upload the
-file whenever your line management changes, or have your HR sync write the same field.
-
-### When an appraiser leaves or a team changes manager
-
-1. Point each affected person's appraiser profile field at their new appraiser (or move the old appraiser out of the
-   appraiser cohort).
-2. The new appraiser opens the person's dashboard from **People I appraise**, opens the current cycle and clicks
-   **Take ownership** at the foot of the appraisal page.
-
-The previous appraiser is told by message that the appraisal has been taken over, and the transfer is kept in the
-appraisal's history. Completed appraisals keep the name of the appraiser who signed them off. An HR member with the
-**Appraisal administrator** role can take ownership too, for example to finish an appraisal while a new manager is
-being appointed.
-
-### Ask for a self-rating beside the appraiser's rating
-
-Add a **Graded rating** field with **Completed by** set to **Both**. Each person picks a level on the same scale. The
-appraiser can't see the appraisee's rating until the appraisee has submitted their part, and from then on the two
-ratings appear side by side. Do the same with a **Long text** field for a self-assessment and the appraiser's response;
-long text answers are shown one above the other at full width so they are easy to read.
-
-### Run an annual review round
-
-There is no bulk assignment, but a round is quick to run:
-
-- Set **Send a due date reminder** in the template's version settings, so both people are reminded without anyone
-  keeping a diary. The appraisee is reminded only while their part is still open.
-- Give each cycle the same label, such as *2026 annual review*, so it is easy to recognise on dashboards and in the
-  history.
-- Appraisers use the **Needs attention** filter on **People I appraise** to see overdue appraisals and those waiting
-  for their sign-off.
-- Next year, **Start new appraisal** on each person's dashboard begins the new cycle on the latest published version
-  of the template. Last year's appraisal stays on record, and a link to it appears at the top of the new one.
-
-### Give template management to someone who isn't a manager
-
-Managers can build templates and grading scales by default. To let someone else do it, such as an HR or learning and
-development lead, without giving them the whole Manager role:
-
-1. Go to *Site administration > Users > Permissions > Define roles* and click **Add a new role**.
-2. Leave the archetype as *No role*, give the role a name such as *Appraisal template manager*, and tick *System* under
-   *Context types where this role may be assigned*.
-3. Allow `local/appraisal:managetemplates` and `moodle/site:configview`. The second capability makes *Site
-   administration* appear in their navigation, so they can reach **Manage templates** and **Grading scales**. They only
-   see the pages their capabilities allow.
-4. Assign the role at system level under *Site administration > Users > Permissions > Assign system roles*.
-
-The *Site administration* link appears after the user's next login. Template overviews and section descriptions can
-contain HTML, so give this role to trusted staff only.
-
-To let someone manage **Appraiser cohorts** in the same way, allow `local/appraisal:managecohortlinks` instead of (or as
-well as) `managetemplates`. This capability decides who can reach whose appraisals, so it is kept separate from template
-management. To let them create and fill the cohorts themselves, also allow `moodle/cohort:manage` and
-`moodle/cohort:assign`.
+The report is for holders of `local/appraisal:viewreports` (Managers by default), who see every row on the site. It is
+the only place the grade's numeric value appears, so a site that gives `viewreports` to appraisers will show them the
+values too. People's names link to their appraisal dashboards for viewers who also hold `accessalldashboards`.
 
 ## Capabilities
 
@@ -284,8 +191,8 @@ All capabilities are at system level.
 | `local/appraisal:appraise` | Act as an appraiser for anyone the user can reach through a gate | Authenticated user |
 | `local/appraisal:completeown` | View one's own appraisals and complete and submit one's own fields | Authenticated user |
 | `local/appraisal:accessalldashboards` | Reach any user's appraisal dashboard | Manager, Appraisal administrator |
-| `local/appraisal:deleteappraisals` | Permanently delete a person's appraisal with all its cycles (never one's own) | Manager |
-| `local/appraisal:viewreports` | Reserved for a future release; grants nothing yet | Manager |
+| `local/appraisal:deleteappraisals` | Permanently delete a person's appraisal with all its cycles | Manager |
+| `local/appraisal:viewreports` | View and download the Appraisal report, for every appraisal on the site | Manager |
 
 `appraise` is granted to every authenticated user because it is dashboard access, not this capability, that controls who
 can appraise whom.
@@ -304,9 +211,8 @@ preferences; all default to web and email. Where a message can reach both people
 | Appraisal due date reminder | The appraiser, and the appraisee while their part is still open |
 | Appraisal ownership changed | The previous appraiser, when someone takes the appraisal over |
 
-Reminders are set per template version as a number of days before the due date. A reminder is sent once per due date,
-only while the due date has not passed; changing the due date gives the new date its own reminder. Overdue appraisals
-are flagged on screen but get no repeating reminder.
+A due date reminder is sent once per due date, only while the due date has not passed. Changing the due date to a new
+day means the new date gets its own reminder.
 
 ## Privacy
 
@@ -323,22 +229,20 @@ requests:
 - Deleting a person's data as the **appraisee** removes their assignments and appraisals entirely.
 - Deleting a person's data as an **appraiser** or as the author of a template anonymises them (shown as *Deleted
   user*) rather than deleting what they recorded, because those records are other people's appraisals.
-- Template, grading scale and cohort link definitions are site content and are kept; only the record of who last edited
-  them is cleared.
+- Template, scale and cohort link definitions are site content and are kept; only the record of who last edited them is
+  cleared.
 
-Deleting a user account through the normal admin route does not remove their appraisal history; use a data deletion
-request through *Site administration > Users > Privacy and policies* for that. The plugin stores its data in the system
-context, and Moodle's data registry can protect system context data through a retention period, in which case an
-erasure request appears to do nothing. Check the system context's retention period under *Site administration > Users >
-Privacy and policies > Data registry* before relying on erasure.
+The plugin stores its data in the system context. Moodle's data registry can protect system context data through a
+retention period, in which case an erasure request appears to do nothing, so check *Site administration > Users >
+Privacy and policies > Data registry* (the system context's retention period) before relying on erasure.
 
 ## Known limitations
 
-- One appraiser per appraisal. There is no second-line countersign and no appraisee acknowledgement after sign-off.
+- One appraiser per record. There is no second-line countersign and no appraisee acknowledgement after sign-off.
 - Appraisals are assigned one person at a time, and cycles are started by hand: there are no appraisal rounds and no
   bulk assignment.
 - Cohort links are all-to-all: every appraiser in the cohort reaches every member of the linked cohort.
-- The profile field names one appraiser per person, so a line manager and a deputy can't both reach someone through it.
+- The profile field names one appraiser per person.
 - Appraisees cannot choose their own appraiser.
 - There is no calculated overall score: the overall grade is chosen by the appraiser.
 - There are no attachments, and answers are plain text, not rich text.
